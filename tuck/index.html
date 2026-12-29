@@ -17,7 +17,13 @@
 <meta property="og:image:alt" content="Lint, a white fluffball with big eyes, on a patchwork quilt">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<script>if (/Android/i.test(navigator.userAgent)) location.replace('https://play.google.com/store/apps/details?id=com.idanrotbart.tuck');</script>
+<script>
+// Android: straight into the Play Store app. The page itself only shows if that did not work.
+if (/Android/i.test(navigator.userAgent)) {
+  var page = document.documentElement; page.style.visibility = 'hidden'; setTimeout(function () { page.style.visibility = ''; }, 1500);
+  location.replace('intent://details?id=com.idanrotbart.tuck#Intent;scheme=market;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.idanrotbart.tuck') + ';end');
+}
+</script>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#b2ddf2;color:#14234f;font:600 19px/1.45 system-ui,sans-serif;text-align:center}
 main{max-width:640px;padding:28px 20px}
